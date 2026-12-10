@@ -4,7 +4,7 @@ A small full-stack task manager built with React and the ABP Framework. Tasks ar
 
 ## Requirements
 
-- .NET 9 SDK
+- .NET 10 SDK
 - Node.js 20 or newer and npm
 
 ## Run the backend

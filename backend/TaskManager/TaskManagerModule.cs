@@ -8,5 +8,7 @@ public class TaskManagerModule : AbpModule
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
         context.Services.AddSingleton<TaskStore>();
+        Configure<AbpAspNetCoreMvcOptions>(options =>
+            options.ConventionalControllers.Create(typeof(TaskManagerModule).Assembly));
     }
 }

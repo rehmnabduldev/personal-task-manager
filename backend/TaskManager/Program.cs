@@ -10,6 +10,7 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
 
 var app = builder.Build();
 app.InitializeApplication();
+app.UseRouting();
 app.UseCors();
 app.UseConfiguredEndpoints();
 app.Run();
