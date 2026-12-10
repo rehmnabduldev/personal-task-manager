@@ -1,0 +1,43 @@
+name: daymark-task-manager
+description: Personal task management with React and ABP
+
+prep:
+  - name: restore-api
+    run: dotnet restore
+    cwd: backend/TaskManager
+  - name: build-api
+    run: dotnet build --no-restore
+    cwd: backend/TaskManager
+    dependsOn: [restore-api]
+  - name: install-web
+    run: npm ci
+    cwd: frontend
+  - name: build-web
+    run: npm run build
+    cwd: frontend
+    dependsOn: [install-web]
+
+verify:
+  - run: dotnet build --no-restore
+    cwd: backend/TaskManager
+  - run: npm run build
+    cwd: frontend
+
+services:
+  - name: api
+    kind: command
+    cwd: backend/TaskManager
+    command: ASPNETCORE_URLS=http://0.0.0.0:5000 dotnet run --no-build
+    port: 5000
+    healthcheck: /api/app/tasks
+  - name: web
+    kind: command
+    cwd: frontend
+    command: npm run dev -- --host 0.0.0.0 --port 5173
+    port: 5173
+    primary: true
+    dependsOn: [api]
+
+preview:
+  uiReview:
+    paths: [frontend/src/**, frontend/index.html]
